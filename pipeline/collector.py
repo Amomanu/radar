@@ -19,6 +19,7 @@ import re
 import sys
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -69,7 +70,7 @@ SOURCES = [
     {"name": "watchTowr Labs", "kind": "rss", "tier": "research",
      "url": "https://labs.watchtowr.com/rss/"},
     {"name": "Horizon3", "kind": "rss", "tier": "research", "filter": True,
-     "url": "https://www.horizon3.ai/feed/"},
+     "url": "https://horizon3.ai/feed/"},
     {"name": "Rapid7", "kind": "rss", "tier": "research", "filter": True,
      "url": "https://www.rapid7.com/blog/rss/"},
     {"name": "SANS ISC", "kind": "rss", "tier": "research",
@@ -139,8 +140,16 @@ def fetch(url, timeout=30, headers=None, data=None):
             time.sleep(2)
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read()
+    except (urllib.error.URLError, TimeoutError) as e:
+        # One delayed retry for blips: timeouts, connection errors, 403/429/5xx.
+        if isinstance(e, urllib.error.HTTPError) and e.code not in (403, 429) and e.code < 500:
+            raise
+        time.sleep(5)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read()
 
 
 def clean(text):
