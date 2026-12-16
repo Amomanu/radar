@@ -147,9 +147,9 @@
 
     <section class="card">
       <h2>Threat ranking</h2>
-      <p class="note">Ahead-of-Microsoft findings from the last 24 hours (both daily runs), by urgency score — circulating publicly but <strong>not yet in an MSRC advisory or CISA KEV</strong>, the signal that Defender already tracks them.</p>
+      <p class="note">Ahead-of-Microsoft findings from the last 2 days, by urgency score — circulating publicly but <strong>not yet in an MSRC advisory or CISA KEV</strong>, the signal that Defender already tracks them.</p>
       <div class="rank" id="rank"></div>
-      <div class="empty" id="empty-ahead" hidden>Nothing ahead of Microsoft in the last 24 hours. Everything new is already in an MSRC advisory or CISA KEV.</div>
+      <div class="empty" id="empty-ahead" hidden>Nothing ahead of Microsoft in the last 2 days. Everything new is already in an MSRC advisory or CISA KEV.</div>
     </section>
 
     <section class="card">
@@ -163,13 +163,13 @@
 
   <div id="panel-all" role="tabpanel" hidden>
     <section class="card">
-      <h2>All findings, last 24 hours</h2>
-      <p class="note">Every vulnerability the scan flagged and scored in the last 24 hours (both daily runs), highest first — including ones Microsoft already covers. If a later run reports new details, the row shows the latest. <span style="color:var(--accent)">Ahead</span> = not yet in MSRC/KEV; <span style="color:var(--bad)">KEV</span> = in CISA KEV; <span style="color:var(--bad)">ITW</span> = exploited in the wild; <span style="color:var(--warn)">PoC</span> = public exploit; MSRC = Microsoft advisory published.</p>
+      <h2>All findings, last 2 days</h2>
+      <p class="note">Every vulnerability the scan flagged and scored in the last 2 days, highest first — including ones Microsoft already covers. If a later run reports new details, the row shows the latest. <span style="color:var(--accent)">Ahead</span> = not yet in MSRC/KEV; <span style="color:var(--bad)">KEV</span> = in CISA KEV; <span style="color:var(--bad)">ITW</span> = exploited in the wild; <span style="color:var(--warn)">PoC</span> = public exploit; MSRC = Microsoft advisory published.</p>
       <div class="scroll"><table>
         <thead><tr><th>Score</th><th>Seen</th><th>Severity</th><th>ID</th><th>Title</th><th>Target app</th><th>Target OS</th><th>Signals</th><th>Suggested action</th></tr></thead>
         <tbody id="all"></tbody>
       </table></div>
-      <div class="empty" id="empty-all" hidden>No findings in the last 24 hours.</div>
+      <div class="empty" id="empty-all" hidden>No findings in the last 2 days.</div>
     </section>
   </div>
 
@@ -293,10 +293,10 @@
     document.getElementById("ct-ahead").textContent = ahead.length;
     document.getElementById("ct-all").textContent = all.length;
 
-    var parts = [ahead.length + (ahead.length === 1 ? " finding" : " findings") + " ahead of Microsoft in the last 24 hours"];
+    var parts = [ahead.length + (ahead.length === 1 ? " finding" : " findings") + " ahead of Microsoft in the last 2 days"];
     if (itw) parts.push(itw + " exploited in the wild");
     if (poc) parts.push(poc + " with a public PoC");
-    document.getElementById("sub").textContent = ahead.length ? parts.join(" · ") + "." : "Nothing ahead of Microsoft in the last 24 hours.";
+    document.getElementById("sub").textContent = ahead.length ? parts.join(" · ") + "." : "Nothing ahead of Microsoft in the last 2 days.";
     if (STATE.meta.run_at) document.getElementById("stamp").textContent = "Last run " + STATE.meta.run_at.replace("T", " ").replace("Z", " UTC");
     if (STATE.meta.built_at) document.getElementById("foot").textContent = "Updated " + STATE.meta.built_at.replace("T", " ").replace("+00:00", " UTC");
 

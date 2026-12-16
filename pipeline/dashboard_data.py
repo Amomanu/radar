@@ -20,8 +20,8 @@ from datetime import datetime, timedelta, timezone
 
 ITEM_WINDOW_DAYS = 2
 ITEM_CAP = 800
-# Runs fire 8h and 16h apart, so 23h back from the current run spans exactly the last two runs.
-FINDING_WINDOW_HOURS = 23
+# One run a day (weekdays), 24h apart, so 47h back from the current run spans exactly the last two days of runs.
+FINDING_WINDOW_HOURS = 47
 # A finding leaves the board this long after Radar first saw it, even if the agent keeps
 # re-reporting it. history.json remembers first sightings so expired findings stay gone.
 FINDING_MAX_AGE_DAYS = 5
@@ -213,7 +213,7 @@ def main():
     for name, obj in (("findings", merged), ("sources", srcs), ("meta", meta)):
         json.dump(obj, open(os.path.join(args.out, f"{name}.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
-    line = (f"run_at {doc.get('run_at')} | this run {len(rows)} | published (last day) {len(merged)}"
+    line = (f"run_at {doc.get('run_at')} | this run {len(rows)} | published (last 2 days) {len(merged)}"
             f" | ahead {sum(1 for r in merged if r['ahead'])}")
     if args.items:
         line += f" | items (rolling {ITEM_WINDOW_DAYS}d) {merge_items(args.out, args.items)}"
